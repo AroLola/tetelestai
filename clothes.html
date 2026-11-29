@@ -609,43 +609,48 @@ if ('serviceWorker' in navigator) {
   <div data-ux="Container" class="x-el x-el-div c1-1 c1-2 c1-18 c1-19 c1-1a c1-1b c1-1c c1-b c1-c c1-1g c1-d c1-1h c1-e c1-1i c1-f c1-1j c1-g">
     
        <!-- PURE CSS SLIDER ENGINE (HEIGHT SPACING ADJUSTMENT) -->
-    <style>
-      .tetelestai-marquee-window {
-        width: 100% !important;
-        overflow: hidden !important;
-        position: relative !important;
-        padding: 15px 0 !important;
-      }
-      .tetelestai-marquee-track {
-        display: flex !important;
-        width: calc((141px + 20px) * 16) !important; 
-        animation: tetelestaiMarqueeScroll 30s linear infinite !important;
-      }
-      .tetelestai-marquee-slide {
-        width: 141px !important;
-        margin: 0 10px !important;
-        flex-shrink: 0 !important;
-        display: block !important;
-        opacity: 1 !important;
-        visibility: visible !important;
-      }
-      .tetelestai-marquee-slide img {
-        width: 141px !important;
-        height: 135px !important; /* Increased from 100px to 135px to expand vertical space */
-        object-fit: contain !important; /* Changed from cover to contain to prevent any image cropping */
-        background-color: #010414 !important;
-        border-radius: 6px !important;
-        box-shadow: 0 4px 12px rgba(0,0,0,0.04) !important;
-        display: block !important;
-      }
-      @keyframes tetelestaiMarqueeScroll {
-        0% { transform: translateX(0); }
-        100% { transform: translateX(calc((-141px - 20px) * 8)); }
-      }
-      .tetelestai-marquee-window:hover .tetelestai-marquee-track {
-        animation-play-state: paused !important;
-      }
-    </style>
+   <style>
+  .tetelestai-marquee-window {
+    width: 100% !important;
+    overflow: hidden !important;
+    position: relative !important;
+    padding: 15px 0 !important;
+  }
+  .tetelestai-marquee-track {
+    display: flex !important;
+    width: calc((141px + 20px) * 18) !important; /* Updated from 16 to 18 for 9 slides x 2 */
+    animation: tetelestaiMarqueeScroll 30s linear infinite !important;
+    will-change: transform !important;
+    backface-visibility: hidden !important;
+    -webkit-backface-visibility: hidden !important;
+  }
+  .tetelestai-marquee-slide {
+    width: 141px !important;
+    margin: 0 10px !important;
+    flex-shrink: 0 !important;
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+  .tetelestai-marquee-slide img {
+    width: 141px !important;
+    height: 135px !important;
+    object-fit: contain !important;
+    background-color: #010414 !important;
+    border-radius: 6px !important;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.04) !important;
+    display: block !important;
+    image-rendering: -webkit-optimize-contrast !important;
+    transform: translateZ(0) !important;
+  }
+  @keyframes tetelestaiMarqueeScroll {
+    0% { transform: translate3d(0, 0, 0); }
+    100% { transform: translate3d(calc((-141px - 20px) * 9), 0, 0); } /* Updated from 8 to 9 */
+  }
+  .tetelestai-marquee-window:hover .tetelestai-marquee-track {
+    animation-play-state: paused !important;
+  }
+</style>
 
     <!-- THE SLIDER COMPONENT -->
     <div class="tetelestai-marquee-window">
