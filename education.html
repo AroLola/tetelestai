@@ -603,7 +603,7 @@ if ('serviceWorker' in navigator) {
   <div data-ux="Container" class="x-el x-el-div c1-1 c1-2 c1-18 c1-19 c1-1a c1-1b c1-1c c1-b c1-c c1-1g c1-d c1-1h c1-e c1-1i c1-f c1-1j c1-g">
     
        <!-- PURE CSS SLIDER ENGINE (HEIGHT SPACING ADJUSTMENT) -->
- <style>
+<style>
   .edu-marquee-window {
     width: 100% !important;
     overflow: hidden !important;
@@ -612,7 +612,7 @@ if ('serviceWorker' in navigator) {
   }
   .edu-marquee-track {
     display: flex !important;
-    width: calc((141px + 20px) * 18) !important;
+    width: 2898px !important; /* Exact width: (141px + 20px) * 18 */
     animation: eduMarqueeScroll 30s linear infinite !important;
     will-change: transform !important;
     backface-visibility: hidden !important;
@@ -620,6 +620,8 @@ if ('serviceWorker' in navigator) {
   }
   .edu-marquee-slide {
     width: 141px !important;
+    min-width: 141px !important;
+    max-width: 141px !important;
     margin: 0 10px !important;
     flex-shrink: 0 !important;
     display: block !important;
@@ -627,57 +629,51 @@ if ('serviceWorker' in navigator) {
   .edu-marquee-slide img {
     width: 141px !important;
     height: 135px !important;
-    max-width: none !important;
+    max-width: 141px !important;
+    max-height: 135px !important;
     object-fit: contain !important;
     background-color: #010414 !important;
     border-radius: 6px !important;
     display: block !important;
-    image-rendering: high-quality !important;
     image-rendering: -webkit-optimize-contrast !important;
     transform: translateZ(0) !important;
   }
   @keyframes eduMarqueeScroll {
     0% { transform: translate3d(0, 0, 0); }
-    100% { transform: translate3d(calc((-141px - 20px) * 9), 0, 0); }
+    100% { transform: translate3d(-1449px, 0, 0); } /* Exact halfway: (141px + 20px) * 9 */
   }
   .edu-marquee-window:hover .edu-marquee-track {
     animation-play-state: paused !important;
   }
 </style>
 
-
-    <!-- THE SLIDER COMPONENT -->
-    <div class="tetelestai-marquee-window">
-      <div class="tetelestai-marquee-track">
-        
-        <!-- TRACK SET 1: COMPLETE IMAGE LIST -->
-        <div class="tetelestai-marquee-slide"><img src="./images/educationcarousel1.png" alt="Slide 1"></div>
-        <div class="tetelestai-marquee-slide"><img src="./images/educar4.png" alt="Slide 2"></div>
-        <div class="tetelestai-marquee-slide"><img src="./images/blob-dc8a53d.png" alt="Slide 3"></div>
-        <div class="tetelestai-marquee-slide"><img src="./images/silverreclogo.jpg" alt="Slide 4"></div>
-        <div class="tetelestai-marquee-slide"><img src="./images/educar6.png" alt="Slide 5"></div>
-        <div class="tetelestai-marquee-slide"><img src="./images/books_1.jpg" alt="Slide 6"></div>
-        <div class="tetelestai-marquee-slide"><img src="./images/educationthumbnail1.jpg" alt="Slide 7"></div>
-        <div class="tetelestai-marquee-slide"><img src="./images/goldreclogo.jpg" alt="Slide 8"></div>
-        <div class="tetelestai-marquee-slide"><img src="./images/books-2.png" alt="Slide 9"></div>
-        
-      
-        <!-- TRACK SET 2: SEAMLESS MIRROR TWINS -->
-        <div class="tetelestai-marquee-slide"><img src="./images/educationcarousel1.png" alt="Slide 1 Copy"></div>
-        <div class="tetelestai-marquee-slide"><img src="./images/educar4.png" alt="Slide 2 Copy"></div>
-        <div class="tetelestai-marquee-slide"><img src="./images/blob-dc8a53d.png" alt="Slide 3 Copy"></div>
-        <div class="tetelestai-marquee-slide"><img src="./images/silverreclogo.jpg" alt="Slide 4 Copy"></div>
-        <div class="tetelestai-marquee-slide"><img src="./images/educar6.png" alt="Slide 5 Copy"></div>
-        <div class="tetelestai-marquee-slide"><img src="./images/books_1.jpg" alt="Slide 6 Copy"></div>
-        <div class="tetelestai-marquee-slide"><img src="./images/educationthumbnail1.jpg" alt="Slide 7 Copy"></div>
-        <div class="tetelestai-marquee-slide"><img src="./images/goldreclogo.jpg" alt="Slide 8 Copy"></div>
-        <div class="tetelestai-marquee-slide"><img src="./images/books-2.png" alt="Slide 9 Copy"></div>
-       
-      </div>
-    </div>
-
+<div class="edu-marquee-window">
+  <div class="edu-marquee-track">
+    
+    <!-- TRACK SET 1 -->
+    <div class="edu-marquee-slide"><img src="./images/educationcarousel1.png" alt="Slide 1"></div>
+    <div class="edu-marquee-slide"><img src="./images/educar4.png" alt="Slide 2"></div>
+    <div class="edu-marquee-slide"><img src="./images/blob-dc8a53d.png" alt="Slide 3"></div>
+    <div class="edu-marquee-slide"><img src="./images/silverreclogo.jpg" alt="Slide 4"></div>
+    <div class="edu-marquee-slide"><img src="./images/educar6.png" alt="Slide 5"></div>
+    <div class="edu-marquee-slide"><img src="./images/books_1.jpg" alt="Slide 6"></div>
+    <div class="edu-marquee-slide"><img src="./images/educationthumbnail1.jpg" alt="Slide 7"></div>
+    <div class="edu-marquee-slide"><img src="./images/goldreclogo.jpg" alt="Slide 8"></div>
+    <div class="edu-marquee-slide"><img src="./images/books-2.png" alt="Slide 9"></div>
+    
+    <!-- TRACK SET 2 -->
+    <div class="edu-marquee-slide"><img src="./images/educationcarousel1.png" alt="Slide 1 Copy"></div>
+    <div class="edu-marquee-slide"><img src="./images/educar4.png" alt="Slide 2 Copy"></div>
+    <div class="edu-marquee-slide"><img src="./images/blob-dc8a53d.png" alt="Slide 3 Copy"></div>
+    <div class="edu-marquee-slide"><img src="./images/silverreclogo.jpg" alt="Slide 4 Copy"></div>
+    <div class="edu-marquee-slide"><img src="./images/educar6.png" alt="Slide 5 Copy"></div>
+    <div class="edu-marquee-slide"><img src="./images/books_1.jpg" alt="Slide 6 Copy"></div>
+    <div class="edu-marquee-slide"><img src="./images/educationthumbnail1.jpg" alt="Slide 7 Copy"></div>
+    <div class="edu-marquee-slide"><img src="./images/goldreclogo.jpg" alt="Slide 8 Copy"></div>
+    <div class="edu-marquee-slide"><img src="./images/books-2.png" alt="Slide 9 Copy"></div>
+   
   </div>
-</section>
+</div>
 
 <!-- end carousel-->
 
