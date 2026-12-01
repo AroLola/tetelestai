@@ -1039,8 +1039,18 @@ if ('serviceWorker' in navigator) {
       margin: 0 auto !important;
       padding: 0 !important;
     }
+    #ti-video-section .ti-text-col {
+      flex: 1 1 320px !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      min-width: 0 !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
     #ti-video-section .ti-video-col {
-      flex: 1 1 540px !important;
+      flex: 1 1 340px !important;
+      display: flex !important;
+      justify-content: center !important;
       width: 100% !important;
       max-width: 100% !important;
       min-width: 0 !important;
@@ -1050,40 +1060,24 @@ if ('serviceWorker' in navigator) {
     #ti-video-section .ti-aspect-box {
       position: relative !important;
       display: block !important;
-      width: 100% !important;
+      width: 315px !important;
       max-width: 100% !important;
-      height: 0 !important;
-      min-height: 0 !important;
-      padding: 0 0 56.25% 0 !important;
-      margin: 0 !important;
+      height: 560px !important;
+      margin: 0 auto !important;
+      padding: 0 !important;
       overflow: hidden !important;
       background: #000 !important;
-      border-radius: 4px !important;
+      border-radius: 8px !important;
     }
     #ti-video-section .ti-aspect-box iframe {
       position: absolute !important;
       top: 0 !important;
       left: 0 !important;
-      right: 0 !important;
-      bottom: 0 !important;
       width: 100% !important;
       height: 100% !important;
-      min-width: 0 !important;
-      max-width: 100% !important;
-      min-height: 0 !important;
-      max-height: 100% !important;
       margin: 0 !important;
       padding: 0 !important;
       border: 0 !important;
-      transform: none !important;
-    }
-    #ti-video-section .ti-text-col {
-      flex: 1 1 320px !important;
-      width: 100% !important;
-      max-width: 100% !important;
-      min-width: 0 !important;
-      margin: 0 !important;
-      padding: 0 !important;
     }
     @media (max-width: 768px) {
       #ti-video-section {
@@ -1102,20 +1096,22 @@ if ('serviceWorker' in navigator) {
   </style>
 
   <div class="ti-inner">
-    <div class="ti-video-col">
-      <div class="ti-aspect-box">
-       <div style="display: flex; justify-content: center; width: 100%;">
-  <iframe width="315" height="560" src="https://www.youtube.com/embed/CT6ks81cabI?si=eEiFODerDAiOMv_j&rel=0" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen style="max-width: 100%; border-radius: 8px;"></iframe>
-</div>
-      </div>
-    </div>
+    <!-- LEFT COLUMN: TEXT -->
     <div class="ti-text-col">
       <div data-ux="TextMajor" data-aid="VIDEO_DESCRIPTION_RENDERED" fontscalemultiplier="0.79" data-typography="BodyBeta" data-font-scaled="true" class="x-el c1-1 c1-2 c1-1m c1-1n c1-1o c1-1p c1-6o c1-1r c1-a7 c1-b c1-a8 c1-1v c1-a9 c1-aa c1-ab c1-ac c1-ad c1-ae x-rt" style="margin: 0; padding: 0;">
-        <p style="margin: 0;"><span>Service is our creed. Serving communities is purpose.</span></p>
+        <p style="margin: 0;"><span> Service is our creed. Serving communities is purpose.</span></p>
+      </div>
+    </div>
+
+    <!-- RIGHT COLUMN: YOUTUBE SHORT -->
+    <div class="ti-video-col">
+      <div class="ti-aspect-box">
+        <iframe width="315" height="560" src="https://www.youtube.com/embed/CT6ks81cabI?si=eEiFODerDAiOMv_j&rel=0" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
       </div>
     </div>
   </div>
 </section>
+
 
  <!-- end video 2-->
    
