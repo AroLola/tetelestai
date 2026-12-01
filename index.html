@@ -1048,9 +1048,7 @@ if ('serviceWorker' in navigator) {
       padding: 0 !important;
     }
     #ti-video-section .ti-video-col {
-      flex: 1 1 340px !important;
-      display: flex !important;
-      justify-content: center !important;
+      flex: 1 1 540px !important;
       width: 100% !important;
       max-width: 100% !important;
       min-width: 0 !important;
@@ -1060,24 +1058,32 @@ if ('serviceWorker' in navigator) {
     #ti-video-section .ti-aspect-box {
       position: relative !important;
       display: block !important;
-      width: 315px !important;
+      width: 100% !important;
       max-width: 100% !important;
-      height: 560px !important;
-      margin: 0 auto !important;
-      padding: 0 !important;
+      height: 0 !important;
+      min-height: 0 !important;
+      padding: 0 0 56.25% 0 !important;
+      margin: 0 !important;
       overflow: hidden !important;
       background: #000 !important;
-      border-radius: 8px !important;
+      border-radius: 4px !important;
     }
     #ti-video-section .ti-aspect-box iframe {
       position: absolute !important;
       top: 0 !important;
       left: 0 !important;
+      right: 0 !important;
+      bottom: 0 !important;
       width: 100% !important;
       height: 100% !important;
+      min-width: 0 !important;
+      max-width: 100% !important;
+      min-height: 0 !important;
+      max-height: 100% !important;
       margin: 0 !important;
       padding: 0 !important;
       border: 0 !important;
+      transform: none !important;
     }
     @media (max-width: 768px) {
       #ti-video-section {
@@ -1103,10 +1109,10 @@ if ('serviceWorker' in navigator) {
       </div>
     </div>
 
-    <!-- RIGHT COLUMN: YOUTUBE SHORT -->
+    <!-- RIGHT COLUMN: LANDSCAPE VIDEO -->
     <div class="ti-video-col">
       <div class="ti-aspect-box">
-        <iframe width="315" height="560" src="https://www.youtube.com/embed/CT6ks81cabI?si=eEiFODerDAiOMv_j&rel=0" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+           <iframe width="315" height="560" src="https://www.youtube.com/embed/CT6ks81cabI?si=eEiFODerDAiOMv_j&rel=0" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
       </div>
     </div>
   </div>
