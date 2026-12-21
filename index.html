@@ -1084,13 +1084,17 @@ if ('serviceWorker' in navigator) {
       margin: 0 auto !important;
       padding: 0 !important;
     }
-    #ti-video-section .ti-text-col {
+   #ti-video-section .ti-text-col {
       flex: 1 1 320px !important;
       width: 100% !important;
       max-width: 100% !important;
       min-width: 0 !important;
       margin: 0 !important;
-      padding: 0 !important;
+      padding: 0 24px !important; /* Pulls text away from the left edge */
+      text-align: center !important; /* Centers the text inside the column */
+    }
+    #ti-video-section .ti-text-col p {
+      text-align: center !important;
     }
     #ti-video-section .ti-video-col {
       flex: 1 1 540px !important;
@@ -1164,6 +1168,23 @@ if ('serviceWorker' in navigator) {
 </section>
 
  <!-- end video 2-->
+
+   <!-- begin top divider -->
+<div id="ti-video-top-divider">
+  <style>
+    #ti-video-top-divider {
+      display: block !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      height: 36px !important; /* Adjust thickness of the white separation */
+      margin: 0 !important;
+      padding: 0 !important;
+      background-color: #ffffff !important;
+      clear: both !important;
+    }
+  </style>
+</div>
+<!-- end top divider -->
 
 <!-- begin carousel 2 -->
 <section id="ti-photo-carousel-2">
