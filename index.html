@@ -1911,89 +1911,203 @@ var t=document.createElement("script");t.type="text/javascript",t.addEventListen
   })();
 </script>
 
- <style>
-  /* 1. Keep header & dropdowns above all page banners */
-  header, nav, [data-ux="Header"], [data-ux="NavigationDrawer"] {
+  <!--desk and mobile nav fix after 123126 cloudflare move -->
+
+<!-- Universal Mobile & Desktop Navigation Fix -->
+<style>
+  /* 1. Keep header & desktop dropdowns clickable above all banners */
+  header,
+  [data-ux="Header"],
+  [data-ux="Navigation"],
+  [role="banner"] {
     position: relative !important;
-    z-index: 99999 !important;
+    z-index: 99998 !important;
+    overflow: visible !important;
   }
 
-  /* 2. Remove raw underlines and restore clean menu styling */
-  header a, nav a, #n-6511 a, [data-ux="NavigationDrawer"] a {
+  header a,
+  nav a,
+  [data-ux="NavigationDrawer"] a {
     text-decoration: none !important;
     pointer-events: auto !important;
+    cursor: pointer !important;
   }
 
-  /* 3. Desktop dropdown visibility & clickability */
-  nav ul li {
-    position: relative;
-  }
-  nav ul li:hover > ul,
-  nav ul li.open > ul {
-    display: block !important;
-    position: absolute !important;
-    top: 100% !important;
-    left: 0 !important;
-    min-width: 200px !important;
-    background: #ffffff !important;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.15) !important;
-    z-index: 100000 !important;
-    padding: 8px 0 !important;
-  }
-  nav ul li ul li a {
-    display: block !important;
-    padding: 10px 16px !important;
-    color: #111111 !important;
+  /* 2. Desktop dropdown visibility */
+  @media (min-width: 768px) {
+    nav ul li {
+      position: relative;
+    }
+    nav ul li:hover > ul,
+    nav ul li.open > ul {
+      display: block !important;
+      visibility: visible !important;
+      opacity: 1 !important;
+      position: absolute !important;
+      top: 100% !important;
+      left: 0 !important;
+      min-width: 210px !important;
+      background-color: #040430 !important;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25) !important;
+      z-index: 100000 !important;
+      padding: 8px 0 !important;
+    }
+    nav ul li ul li a {
+      display: block !important;
+      padding: 10px 16px !important;
+      color: #ffffff !important;
+    }
   }
 
-  /* 4. Mobile drawer (#n-6511) open/close state */
-  #n-6511.mobile-open,
-  [data-ux="NavigationDrawer"].mobile-open {
-    display: block !important;
-    position: fixed !important;
-    top: 0 !important;
-    left: 0 !important;
-    width: 100% !important;
-    height: 100vh !important;
-    background: #ffffff !important;
-    overflow-y: auto !important;
-    z-index: 100001 !important;
-    padding: 20px !important;
+  /* 3. Mobile Hamburger & Full-Screen Drawer */
+  @media (max-width: 767px) {
+    a[data-aid="HAMBURGER_MENU_LINK"],
+    a[data-aid="HAMBURGER_MENU_LINK"] svg,
+    a[data-aid="HAMBURGER_MENU_LINK"] path,
+    [data-ux="IconHamburger"],
+    [data-ux="IconHamburger"] path {
+      color: #ffffff !important;
+      fill: #ffffff !important;
+      opacity: 1 !important;
+      pointer-events: auto !important;
+      cursor: pointer !important;
+      position: relative !important;
+      z-index: 99999 !important;
+    }
+
+    /* Hide drawer by default on mobile until opened */
+    div[data-ux="NavigationDrawer"] {
+      display: none !important;
+    }
+
+    /* Show drawer full-screen when .tetelestai-open-drawer is active */
+    div[data-ux="NavigationDrawer"].tetelestai-open-drawer {
+      display: block !important;
+      visibility: visible !important;
+      opacity: 1 !important;
+      transform: none !important;
+      -webkit-transform: none !important;
+      position: fixed !important;
+      top: 0 !important;
+      left: 0 !important;
+      right: 0 !important;
+      bottom: 0 !important;
+      width: 100vw !important;
+      height: 100vh !important;
+      background-color: #040430 !important;
+      color: #ffffff !important;
+      z-index: 2147483647 !important;
+      overflow-y: auto !important;
+      -webkit-overflow-scrolling: touch !important;
+      padding: 70px 24px 60px 24px !important;
+      box-sizing: border-box !important;
+    }
+
+    /* Hide duplicate cloned items inside mobile drawer */
+    div[data-ux="NavigationDrawer"] ul[data-ux="NavigationDrawerList"] > li:nth-of-type(n+6) {
+      display: none !important;
+    }
+
+    div[data-ux="NavigationDrawer"] ul,
+    div[data-ux="NavigationDrawer"] li {
+      display: block !important;
+      width: 100% !important;
+      height: auto !important;
+      opacity: 1 !important;
+      visibility: visible !important;
+      text-align: left !important;
+      margin: 0 !important;
+      padding: 8px 0 !important;
+      float: none !important;
+      background-color: transparent !important;
+    }
+
+    /* Keep submenus visible and indented */
+    div[data-ux="NavigationDrawer"] ul ul,
+    div[data-ux="NavigationDrawer"] [role="menu"] {
+      display: block !important;
+      visibility: visible !important;
+      opacity: 1 !important;
+      position: relative !important;
+      margin-left: 18px !important;
+      padding-left: 12px !important;
+      border-left: 2px solid rgba(255, 255, 255, 0.2) !important;
+      height: auto !important;
+    }
+
+    div[data-ux="NavigationDrawer"] a,
+    div[data-ux="NavigationDrawer"] span {
+      color: #ffffff !important;
+      font-size: 19px !important;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+      text-decoration: none !important;
+    }
+
+    div[data-ux="NavigationDrawer"] ul ul a,
+    div[data-ux="NavigationDrawer"] [role="menu"] a {
+      font-size: 16px !important;
+      color: #d1d1d6 !important;
+    }
+
+    /* Style native close X icon inside drawer */
+    [data-ux="NavigationDrawerCloseIcon"] {
+      position: fixed !important;
+      top: 18px !important;
+      right: 20px !important;
+      color: #ffffff !important;
+      fill: #ffffff !important;
+      cursor: pointer !important;
+      z-index: 2147483647 !important;
+    }
   }
 </style>
 
 <script>
-  document.addEventListener("DOMContentLoaded", function () {
-    // Toggle mobile hamburger menu (#n-6511)
-    var drawer = document.getElementById("n-6511") || document.querySelector('[data-ux="NavigationDrawer"]');
-    var toggles = document.querySelectorAll('[data-ux="IconHamburger"], [aria-label*="Menu"], [data-aid*="HAMBURGER"], [data-aid*="CLOSE"]');
+  (function () {
+    function wireMobileMenu() {
+      var hamburger = document.querySelector('a[data-aid="HAMBURGER_MENU_LINK"]') || document.querySelector('[data-ux="IconHamburger"]');
+      if (!hamburger) return;
 
-    toggles.forEach(function (btn) {
-      btn.addEventListener("click", function (e) {
-        e.preventDefault();
-        e.stopPropagation();
-        if (drawer) {
-          drawer.classList.toggle("mobile-open");
-        }
-      });
-    });
+      var targetId = hamburger.getAttribute("toggleid");
+      var drawer = (targetId && document.getElementById(targetId)) || document.querySelector('div[data-ux="NavigationDrawer"]');
+      if (!drawer) return;
 
-    // Ensure mobile & desktop dropdown toggles expand on tap/click
-    var dropdownTriggers = document.querySelectorAll('nav li > a[href="#"], [data-ux="Dropdown"] > a');
-    dropdownTriggers.forEach(function (trigger) {
-      trigger.addEventListener("click", function (e) {
-        e.preventDefault();
-        var parent = trigger.parentElement;
-        if (parent) {
-          parent.classList.toggle("open");
-          var submenu = parent.querySelector("ul");
-          if (submenu) {
-            submenu.style.display = submenu.style.display === "block" ? "none" : "block";
-          }
+      function openDrawer(e) {
+        if (e) {
+          e.preventDefault();
+          e.stopPropagation();
         }
-      });
-    });
-  });
+        drawer.classList.add("tetelestai-open-drawer");
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeDrawer(e) {
+        if (e) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+        drawer.classList.remove("tetelestai-open-drawer");
+        document.body.style.overflow = "";
+      }
+
+      if (!hamburger.dataset.tiMenuWired) {
+        hamburger.dataset.tiMenuWired = "true";
+        hamburger.addEventListener("click", openDrawer, true);
+        hamburger.addEventListener("touchend", openDrawer, { passive: false, capture: true });
+      }
+
+      var closeIcon = drawer.querySelector('[data-ux="NavigationDrawerCloseIcon"]');
+      if (closeIcon && !closeIcon.dataset.tiCloseWired) {
+        closeIcon.dataset.tiCloseWired = "true";
+        closeIcon.addEventListener("click", closeDrawer, true);
+        closeIcon.addEventListener("touchend", closeDrawer, { passive: false, capture: true });
+      }
+    }
+
+    wireMobileMenu();
+    document.addEventListener("DOMContentLoaded", wireMobileMenu);
+    window.addEventListener("load", wireMobileMenu);
+  })();
 </script>
 
 <!-- fix broken welcome carousel and automate it; also fix snapshot overview images-->
