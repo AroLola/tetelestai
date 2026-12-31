@@ -1169,13 +1169,17 @@ if ('serviceWorker' in navigator) {
 
       const thumbButtons = thumbsContainer.querySelectorAll('.ti-thumb-btn');
 
-            function updateCarousel() {
+       function updateCarousel() {
         track.style.transform = 'translateX(-' + (currentIndex * 100) + '%)';
         thumbButtons.forEach((btn, idx) => {
           const isActive = idx === currentIndex;
           btn.classList.toggle('active', isActive);
           if (isActive) {
-            btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+            const targetScroll = btn.offsetLeft - (thumbsContainer.clientWidth / 2) + (btn.offsetWidth / 2);
+            thumbsContainer.scrollTo({
+              left: Math.max(0, targetScroll),
+              behavior: 'smooth'
+            });
           }
         });
       }
@@ -1853,13 +1857,17 @@ if ('serviceWorker' in navigator) {
 
       const thumbButtons = thumbsContainer.querySelectorAll('.ti-thumb-btn');
 
-      function updateCarousel() {
+          function updateCarousel() {
         track.style.transform = 'translateX(-' + (currentIndex * 100) + '%)';
         thumbButtons.forEach((btn, idx) => {
           const isActive = idx === currentIndex;
           btn.classList.toggle('active', isActive);
           if (isActive) {
-            btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+            const targetScroll = btn.offsetLeft - (thumbsContainer.clientWidth / 2) + (btn.offsetWidth / 2);
+            thumbsContainer.scrollTo({
+              left: Math.max(0, targetScroll),
+              behavior: 'smooth'
+            });
           }
         });
       }
