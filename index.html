@@ -651,57 +651,40 @@ if ('serviceWorker' in navigator) {
  <!-- end welcome section --> 
  
 <!--welcome carousel -->
-<div id="bs-13-custom" style="width: 100%; max-width: 1200px; margin: 0 auto; padding: 20px 15px; box-sizing: border-box;">
-  <div style="position: relative; width: 100%; height: 500px; overflow: hidden; border-radius: 8px; background: #111;">
-    <img id="bs13-main-img" src="./images/blob-ef9edf6.png" alt="Tetelestai gallery" style="width: 100%; height: 100%; object-fit: cover; display: block; transition: opacity 0.3s ease;">
+<div id="bs-13-custom" style="width: 100%; max-width: 1100px; margin: 0 auto; padding: 20px 15px; box-sizing: border-box;">
+  <div style="position: relative; width: 100%; height: auto; background: transparent; display: flex; align-items: center; justify-content: center;">
+    <img id="bs13-main-img" src="./images/blob-ef9edf6.png" alt="Tetelestai gallery" style="width: 100%; max-height: 650px; height: auto; object-fit: contain; display: block; border-radius: 6px; transition: opacity 0.3s ease;">
     
-    <button type="button" onclick="bs13Step(-1)" aria-label="Previous slide" style="position: absolute; top: 50%; left: 15px; transform: translateY(-50%); background: rgba(0,0,0,0.6); color: #fff; border: none; width: 44px; height: 44px; border-radius: 50%; font-size: 22px; cursor: pointer; z-index: 10;">&#10094;</button>
+    <button type="button" onclick="bs13Step(-1)" aria-label="Previous slide" style="position: absolute; top: 50%; left: 8px; transform: translateY(-50%); background: rgba(0,0,0,0.55); color: #fff; border: none; width: 40px; height: 40px; border-radius: 50%; font-size: 20px; cursor: pointer; z-index: 10;">&#10094;</button>
     
-    <button type="button" onclick="bs13Step(1)" aria-label="Next slide" style="position: absolute; top: 50%; right: 15px; transform: translateY(-50%); background: rgba(0,0,0,0.6); color: #fff; border: none; width: 44px; height: 44px; border-radius: 50%; font-size: 22px; cursor: pointer; z-index: 10;">&#10095;</button>
+    <button type="button" onclick="bs13Step(1)" aria-label="Next slide" style="position: absolute; top: 50%; right: 8px; transform: translateY(-50%); background: rgba(0,0,0,0.55); color: #fff; border: none; width: 40px; height: 40px; border-radius: 50%; font-size: 20px; cursor: pointer; z-index: 10;">&#10095;</button>
   </div>
 
   <div id="bs13-thumbs" style="display: flex; justify-content: center; gap: 10px; margin-top: 12px; flex-wrap: wrap;">
-    <img src="./images/blob-ef9edf6.png" onclick="bs13Go(0)" alt="Thumb 1" style="width: 70px; height: 70px; object-fit: cover; border-radius: 4px; cursor: pointer; border: 3px solid #222; opacity: 1;">
-    <img src="./images/blob-3ae77f8.png" onclick="bs13Go(1)" alt="Thumb 2" style="width: 70px; height: 70px; object-fit: cover; border-radius: 4px; cursor: pointer; border: 3px solid transparent; opacity: 0.6;">
-    <img src="./images/blob-14287cd.png" onclick="bs13Go(2)" alt="Thumb 3" style="width: 70px; height: 70px; object-fit: cover; border-radius: 4px; cursor: pointer; border: 3px solid transparent; opacity: 0.6;">
-    <img src="./images/blob-631a3ca.png" onclick="bs13Go(3)" alt="Thumb 4" style="width: 70px; height: 70px; object-fit: cover; border-radius: 4px; cursor: pointer; border: 3px solid transparent; opacity: 0.6;">
+    <img src="./images/blob-ef9edf6.png" onclick="bs13Go(0)" alt="Thumb 1" style="width: 65px; height: 65px; object-fit: contain; background: #f4f4f4; border-radius: 4px; cursor: pointer; border: 2px solid #222; opacity: 1;">
+    <img src="./images/blob-3ae77f8.png" onclick="bs13Go(1)" alt="Thumb 2" style="width: 65px; height: 65px; object-fit: contain; background: #f4f4f4; border-radius: 4px; cursor: pointer; border: 2px solid transparent; opacity: 0.6;">
+    <img src="./images/blob-14287cd.png" onclick="bs13Go(2)" alt="Thumb 3" style="width: 65px; height: 65px; object-fit: contain; background: #f4f4f4; border-radius: 4px; cursor: pointer; border: 2px solid transparent; opacity: 0.6;">
+    <img src="./images/blob-631a3ca.png" onclick="bs13Go(3)" alt="Thumb 4" style="width: 65px; height: 65px; object-fit: contain; background: #f4f4f4; border-radius: 4px; cursor: pointer; border: 2px solid transparent; opacity: 0.6;">
   </div>
 </div>
 
 <style>
   @media (max-width: 767px) {
-    #bs-13-custom > div:first-child { height: 280px !important; }
+    #bs-13-custom {
+      padding: 10px 8px !important;
+    }
+    #bs13-main-img {
+      max-height: none !important;
+      width: 100% !important;
+      height: auto !important;
+    }
+    #bs-13-custom button {
+      width: 34px !important;
+      height: 34px !important;
+      font-size: 16px !important;
+    }
   }
 </style>
-
-<script>
-  (function () {
-    var imgs = [
-      "./images/blob-ef9edf6.png",
-      "./images/blob-3ae77f8.png",
-      "./images/blob-14287cd.png",
-      "./images/blob-631a3ca.png"
-    ];
-    var current = 0;
-
-    window.bs13Go = function (idx) {
-      current = (idx + imgs.length) % imgs.length;
-      var main = document.getElementById("bs13-main-img");
-      if (main) main.src = imgs[current];
-
-      var thumbs = document.querySelectorAll("#bs13-thumbs img");
-      thumbs.forEach(function (t, i) {
-        t.style.borderColor = i === current ? "#222" : "transparent";
-        t.style.opacity = i === current ? "1" : "0.6";
-      });
-    };
-
-    window.bs13Step = function (dir) {
-      bs13Go(current + dir);
-    };
-  })();
-</script>
-
 
   <!-- end welcome carousel -->
 
