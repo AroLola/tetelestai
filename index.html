@@ -651,40 +651,52 @@ if ('serviceWorker' in navigator) {
  <!-- end welcome section --> 
  
 <!--welcome carousel -->
-<div id="bs-13-custom" style="width: 100%; max-width: 1100px; margin: 0 auto; padding: 20px 15px; box-sizing: border-box;">
-  <div style="position: relative; width: 100%; height: auto; background: transparent; display: flex; align-items: center; justify-content: center;">
-    <img id="bs13-main-img" src="./images/blob-ef9edf6.png" alt="Tetelestai gallery" style="width: 100%; max-height: 650px; height: auto; object-fit: contain; display: block; border-radius: 6px; transition: opacity 0.3s ease;">
-    
-    <button type="button" onclick="bs13Step(-1)" aria-label="Previous slide" style="position: absolute; top: 50%; left: 8px; transform: translateY(-50%); background: rgba(0,0,0,0.55); color: #fff; border: none; width: 40px; height: 40px; border-radius: 50%; font-size: 20px; cursor: pointer; z-index: 10;">&#10094;</button>
-    
-    <button type="button" onclick="bs13Step(1)" aria-label="Next slide" style="position: absolute; top: 50%; right: 8px; transform: translateY(-50%); background: rgba(0,0,0,0.55); color: #fff; border: none; width: 40px; height: 40px; border-radius: 50%; font-size: 20px; cursor: pointer; z-index: 10;">&#10095;</button>
-  </div>
+<script>
+  (function () {
+    var imgs = [
+      "./images/blob-ef9edf6.png",
+      "./images/blob-3ae77f8.png",
+      "./images/blob-14287cd.png",
+      "./images/blob-631a3ca.png"
+    ];
+    var current = 0;
+    var timer = null;
 
-  <div id="bs13-thumbs" style="display: flex; justify-content: center; gap: 10px; margin-top: 12px; flex-wrap: wrap;">
-    <img src="./images/blob-ef9edf6.png" onclick="bs13Go(0)" alt="Thumb 1" style="width: 65px; height: 65px; object-fit: contain; background: #f4f4f4; border-radius: 4px; cursor: pointer; border: 2px solid #222; opacity: 1;">
-    <img src="./images/blob-3ae77f8.png" onclick="bs13Go(1)" alt="Thumb 2" style="width: 65px; height: 65px; object-fit: contain; background: #f4f4f4; border-radius: 4px; cursor: pointer; border: 2px solid transparent; opacity: 0.6;">
-    <img src="./images/blob-14287cd.png" onclick="bs13Go(2)" alt="Thumb 3" style="width: 65px; height: 65px; object-fit: contain; background: #f4f4f4; border-radius: 4px; cursor: pointer; border: 2px solid transparent; opacity: 0.6;">
-    <img src="./images/blob-631a3ca.png" onclick="bs13Go(3)" alt="Thumb 4" style="width: 65px; height: 65px; object-fit: contain; background: #f4f4f4; border-radius: 4px; cursor: pointer; border: 2px solid transparent; opacity: 0.6;">
-  </div>
-</div>
+    window.bs13Go = function (idx) {
+      current = (idx + imgs.length) % imgs.length;
+      var main = document.getElementById("bs13-main-img");
+      if (main) main.src = imgs[current];
 
-<style>
-  @media (max-width: 767px) {
-    #bs-13-custom {
-      padding: 10px 8px !important;
+      var thumbs = document.querySelectorAll("#bs13-thumbs img");
+      thumbs.forEach(function (t, i) {
+        t.style.borderColor = i === current ? "#222" : "transparent";
+        t.style.opacity = i === current ? "1" : "0.6";
+      });
+      startAutoPlay();
+    };
+
+    window.bs13Step = function (dir) {
+      bs13Go(current + dir);
+    };
+
+    function startAutoPlay() {
+      if (timer) clearInterval(timer);
+      timer = setInterval(function () {
+        bs13Go(current + 1);
+      }, 4000);
     }
-    #bs13-main-img {
-      max-height: none !important;
-      width: 100% !important;
-      height: auto !important;
+
+    var box = document.getElementById("bs-13-custom");
+    if (box) {
+      box.addEventListener("mouseenter", function () {
+        if (timer) clearInterval(timer);
+      });
+      box.addEventListener("mouseleave", startAutoPlay);
     }
-    #bs-13-custom button {
-      width: 34px !important;
-      height: 34px !important;
-      font-size: 16px !important;
-    }
-  }
-</style>
+
+    startAutoPlay();
+  })();
+</script>
 
   <!-- end welcome carousel -->
 
@@ -2068,5 +2080,54 @@ var t=document.createElement("script");t.type="text/javascript",t.addEventListen
     }
   })();
 </script>
+
+  <!-- to load 4 images in snapshot section -->
+  <script>
+  document.addEventListener("DOMContentLoaded", function () {
+    var placeholders = document.querySelectorAll('img[src*="transparent_placeholder.png"], img[src^="data:image/gif"]');
+    placeholders.forEach(function (img) {
+      var realSrc = img.getAttribute("data-srclazy") || img.getAttribute("data-src");
+
+      if (!realSrc && img.getAttribute("srcset")) {
+        realSrc = img.getAttribute("srcset").split(",")[0].trim().split(" ")[0];
+      }
+
+      if (!realSrc && img.nextElementSibling && img.nextElementSibling.tagName === "NOSCRIPT") {
+        var match = img.nextElementSibling.textContent.match(/src=["']([^"']+)["']/);
+        if (match) realSrc = match[1];
+      }
+
+      if (realSrc) {
+        img.setAttribute("src", realSrc);
+        img.removeAttribute("srcset");
+        img.style.opacity = "1";
+        img.style.visibility = "visible";
+      }
+    });
+  });
+</script>
+
+<!-- automatically swaps data-srclazy into src -->  
+  <script>
+  (function () {
+    function revealLazyImages() {
+      document.querySelectorAll("img[data-srclazy]").forEach(function (img) {
+        var realSrc = img.getAttribute("data-srclazy");
+        if (realSrc && img.getAttribute("src") !== realSrc) {
+          img.setAttribute("src", realSrc);
+        }
+        img.removeAttribute("srcset");
+        img.removeAttribute("data-srcsetlazy");
+        img.style.opacity = "1";
+        img.style.visibility = "visible";
+      });
+    }
+
+    revealLazyImages();
+    document.addEventListener("DOMContentLoaded", revealLazyImages);
+    window.addEventListener("load", revealLazyImages);
+  })();
+</script>
+
 
 </body></html>
