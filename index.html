@@ -639,46 +639,47 @@ if ('serviceWorker' in navigator) {
 
   <!--shrink welcome banner size -->
 
-  <style>
-  /* Shrink Welcome Hero Banner & Background Image to ~2/3 Size */
+<style>
+  /* Shrink Welcome Hero Banner & Image to ~2/3 Size Without Cropping */
   .widget-header [data-ux="Hero"],
   [data-ux="Hero"] {
-    min-height: 360px !important;
-    max-height: 440px !important;
-    padding-top: 32px !important;
-    padding-bottom: 32px !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    height: auto !important;
+    padding-top: 24px !important;
+    padding-bottom: 24px !important;
   }
 
   .widget-header img[data-aid="BACKGROUND_IMAGE_RENDERED"],
-  img[src*="blob-07d2d04.png"],
-  img[src*="blob-07d2d04.png"] ~ div,
-  figure:has(img[src*="blob-07d2d04.png"]) {
-    max-height: 440px !important;
-    height: 440px !important;
-    object-fit: cover !important;
+  img[src*="blob-07d2d04.png"] {
+    width: auto !important;
+    max-width: 100% !important;
+    height: auto !important;
+    max-height: 420px !important;
+    object-fit: contain !important;
+    display: block !important;
+    margin: 0 auto !important;
   }
 
-  /* Slightly tighten the main Welcome title so it fits comfortably inside the 2/3 banner */
+  figure:has(img[src*="blob-07d2d04.png"]) {
+    height: auto !important;
+    max-height: none !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+
+  /* Scale the Welcome heading cleanly to match the smaller banner */
   [data-ux="Hero"] h1 {
-    font-size: clamp(24px, 3.2vw, 38px) !important;
+    font-size: clamp(22px, 3vw, 36px) !important;
     margin-top: 8px !important;
     margin-bottom: 8px !important;
   }
 
   @media (max-width: 767px) {
-    .widget-header [data-ux="Hero"],
-    [data-ux="Hero"] {
-      min-height: 240px !important;
-      max-height: 280px !important;
-      padding-top: 20px !important;
-      padding-bottom: 20px !important;
-    }
-
     .widget-header img[data-aid="BACKGROUND_IMAGE_RENDERED"],
-    img[src*="blob-07d2d04.png"],
-    figure:has(img[src*="blob-07d2d04.png"]) {
-      max-height: 280px !important;
-      height: 280px !important;
+    img[src*="blob-07d2d04.png"] {
+      max-height: 260px !important;
     }
   }
 </style>
