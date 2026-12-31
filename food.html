@@ -972,6 +972,36 @@ var t=document.createElement("script");t.type="text/javascript",t.addEventListen
   });
 </script>
 
+<!--fix image transparancey -->
+  <script>
+  (function () {
+    function revealLazyImages() {
+      document.querySelectorAll('img[data-srclazy], img[srcset*="transparent_placeholder.png"], img[src*="transparent_placeholder.png"]').forEach(function (img) {
+        var realSrc = img.getAttribute("data-srclazy") || img.getAttribute("data-src");
+        if (realSrc && img.getAttribute("src") !== realSrc) {
+          img.setAttribute("src", realSrc);
+        }
+        img.removeAttribute("srcset");
+        img.removeAttribute("data-srcsetlazy");
+        img.removeAttribute("data-lazyimg");
+        img.style.opacity = "1";
+        img.style.visibility = "visible";
+      });
+    }
 
+    revealLazyImages();
+    document.addEventListener("DOMContentLoaded", revealLazyImages);
+    window.addEventListener("load", revealLazyImages);
+
+    if (window.MutationObserver && document.body) {
+      new MutationObserver(revealLazyImages).observe(document.body, {
+        childList: true,
+        subtree: true,
+        attributes: true,
+        attributeFilter: ["src", "srcset"]
+      });
+    }
+  })();
+</script>
 
 </body></html>
