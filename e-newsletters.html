@@ -679,4 +679,90 @@ var t=document.createElement("script");t.type="text/javascript",t.addEventListen
   })();
 </script>
 
+ <!-- cloudflare nave fix -->
+<style>
+  /* 1. Keep header & dropdowns above all page banners */
+  header, nav, [data-ux="Header"], [data-ux="NavigationDrawer"] {
+    position: relative !important;
+    z-index: 99999 !important;
+  }
+
+  /* 2. Remove raw underlines and restore clean menu styling */
+  header a, nav a, #n-6511 a, [data-ux="NavigationDrawer"] a {
+    text-decoration: none !important;
+    pointer-events: auto !important;
+  }
+
+  /* 3. Desktop dropdown visibility & clickability */
+  nav ul li {
+    position: relative;
+  }
+  nav ul li:hover > ul,
+  nav ul li.open > ul {
+    display: block !important;
+    position: absolute !important;
+    top: 100% !important;
+    left: 0 !important;
+    min-width: 200px !important;
+    background: #ffffff !important;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15) !important;
+    z-index: 100000 !important;
+    padding: 8px 0 !important;
+  }
+  nav ul li ul li a {
+    display: block !important;
+    padding: 10px 16px !important;
+    color: #111111 !important;
+  }
+
+  /* 4. Mobile drawer (#n-6511) open/close state */
+  #n-6511.mobile-open,
+  [data-ux="NavigationDrawer"].mobile-open {
+    display: block !important;
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: 100vh !important;
+    background: #ffffff !important;
+    overflow-y: auto !important;
+    z-index: 100001 !important;
+    padding: 20px !important;
+  }
+</style>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    // Toggle mobile hamburger menu (#n-6511)
+    var drawer = document.getElementById("n-6511") || document.querySelector('[data-ux="NavigationDrawer"]');
+    var toggles = document.querySelectorAll('[data-ux="IconHamburger"], [aria-label*="Menu"], [data-aid*="HAMBURGER"], [data-aid*="CLOSE"]');
+
+    toggles.forEach(function (btn) {
+      btn.addEventListener("click", function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        if (drawer) {
+          drawer.classList.toggle("mobile-open");
+        }
+      });
+    });
+
+    // Ensure mobile & desktop dropdown toggles expand on tap/click
+    var dropdownTriggers = document.querySelectorAll('nav li > a[href="#"], [data-ux="Dropdown"] > a');
+    dropdownTriggers.forEach(function (trigger) {
+      trigger.addEventListener("click", function (e) {
+        e.preventDefault();
+        var parent = trigger.parentElement;
+        if (parent) {
+          parent.classList.toggle("open");
+          var submenu = parent.querySelector("ul");
+          if (submenu) {
+            submenu.style.display = submenu.style.display === "block" ? "none" : "block";
+          }
+        }
+      });
+    });
+  });
+</script>
+
 </body></html>
