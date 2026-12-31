@@ -2034,6 +2034,12 @@ var t=document.createElement("script");t.type="text/javascript",t.addEventListen
     var timer = null;
 
     function initCarouselByImage() {
+      // Remove any leftover GoDaddy thumbnail strip
+      document.querySelectorAll('[data-aid="THUMBNAIL_NAV_LIST"]').forEach(function (oldList) {
+        var wrapper = oldList.closest('[data-ux="Container"]') || oldList.parentElement;
+        if (wrapper) wrapper.remove();
+      });
+
       if (document.getElementById("bs13-live-player")) return;
 
       var starterImg =
@@ -2044,8 +2050,9 @@ var t=document.createElement("script");t.type="text/javascript",t.addEventListen
       if (!starterImg) return;
 
       var container =
-        starterImg.closest('[data-ux="Carousel"]') ||
+        document.getElementById("bs-13") ||
         starterImg.closest(".widget-gallery") ||
+        starterImg.closest('[data-ux="Carousel"]') ||
         starterImg.closest("section") ||
         starterImg.parentElement;
 
