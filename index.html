@@ -1009,16 +1009,34 @@ if ('serviceWorker' in navigator) {
       right: 14px !important;
     }
     /* Clickable Thumbnails Strip */
+     /* Clickable Thumbnails Strip — Single Horizontal Row */
     #ti-photo-carousel .ti-thumbs {
       display: flex !important;
-      flex-wrap: wrap !important;
-      justify-content: center !important;
+      flex-wrap: nowrap !important;
+      justify-content: flex-start !important;
+      overflow-x: auto !important;
+      overflow-y: hidden !important;
+      scroll-behavior: smooth !important;
+      -webkit-overflow-scrolling: touch !important;
       gap: 10px !important;
       margin-top: 14px !important;
-      padding: 4px 0 !important;
+      padding: 6px 2px 10px 2px !important;
       width: 100% !important;
     }
+    /* Subtle dark scrollbar for desktop browsers */
+    #ti-photo-carousel .ti-thumbs::-webkit-scrollbar {
+      height: 6px !important;
+    }
+    #ti-photo-carousel .ti-thumbs::-webkit-scrollbar-track {
+      background: #111111 !important;
+      border-radius: 3px !important;
+    }
+    #ti-photo-carousel .ti-thumbs::-webkit-scrollbar-thumb {
+      background: #3a4654 !important;
+      border-radius: 3px !important;
+    }
     #ti-photo-carousel .ti-thumb-btn {
+      flex: 0 0 auto !important;
       padding: 0 !important;
       margin: 0 !important;
       border: 3px solid transparent !important;
@@ -1151,9 +1169,15 @@ if ('serviceWorker' in navigator) {
 
       const thumbButtons = thumbsContainer.querySelectorAll('.ti-thumb-btn');
 
-      function updateCarousel() {
+            function updateCarousel() {
         track.style.transform = 'translateX(-' + (currentIndex * 100) + '%)';
-        thumbButtons.forEach((btn, idx) => btn.classList.toggle('active', idx === currentIndex));
+        thumbButtons.forEach((btn, idx) => {
+          const isActive = idx === currentIndex;
+          btn.classList.toggle('active', isActive);
+          if (isActive) {
+            btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+          }
+        });
       }
 
       window.tiMoveSlide = function (step) {
