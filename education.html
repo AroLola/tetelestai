@@ -1222,4 +1222,36 @@ var t=document.createElement("script");t.type="text/javascript",t.addEventListen
   });
 </script>
 
+ <!--automate welcome carousel -->
+ <script>
+  window.addEventListener("load", function () {
+    var gallery = document.getElementById("bs-13");
+    if (!gallery) return;
+
+    var timer = null;
+
+    function nextSlide() {
+      var nextBtn = gallery.querySelector('[data-aid="GALLERY_SCROLL_RIGHT_ARROW"], [data-ux="CarouselButtonNext"]');
+      if (nextBtn) {
+        nextBtn.click();
+      }
+    }
+
+    function startAutoPlay() {
+      if (timer) clearInterval(timer);
+      timer = setInterval(nextSlide, 4000);
+    }
+
+    // Reset the 4-second countdown if a visitor clicks an arrow or thumbnail manually
+    gallery.addEventListener("click", function (e) {
+      if (e.isTrusted) {
+        startAutoPlay();
+      }
+    });
+
+    startAutoPlay();
+  });
+</script>
+
+
 </body></html>
