@@ -30,6 +30,47 @@
     z-index: 1 !important;
   }
 
+    /* Keep Header, Nav, and Hover Dropdowns permanently above Welcome Banner */
+  .widget-header,
+  header,
+  [data-ux="Header"],
+  [data-ux="Navigation"],
+  nav,
+  nav [data-ux="Container"],
+  nav [data-ux="Block"],
+  nav ul,
+  nav li[data-ux="ListItemInline"] {
+    position: relative !important;
+    z-index: 999999 !important;
+    overflow: visible !important;
+  }
+
+  nav li[data-ux="ListItemInline"]:hover > ul[data-ux="Dropdown"],
+  nav li[data-ux="ListItemInline"]:focus-within > ul[data-ux="Dropdown"],
+  ul[data-ux="Dropdown"]:hover {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    position: absolute !important;
+    top: 100% !important;
+    left: 0 !important;
+    min-width: 220px !important;
+    background-color: #040430 !important;
+    z-index: 1000000 !important;
+    padding: 14px 22px !important;
+    border-radius: 4px !important;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35) !important;
+  }
+
+  /* Keep Welcome banner and custom slideshow below the header stack */
+  [data-ux="Hero"],
+  #bs-13,
+  #bs13-live-player {
+    position: relative !important;
+    z-index: 1 !important;
+  }
+
+
   /* 4. MOBILE FIX: Force dark blue background on the drawer even on the VERY FIRST click */
   @media (max-width: 767px) {
     a[data-aid="HAMBURGER_MENU_LINK"],
