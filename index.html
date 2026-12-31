@@ -1661,6 +1661,7 @@ if ('serviceWorker' in navigator) {
   </style>
 </div>
 <!-- end divider -->
+  
 <!-- begin carousel 2 -->
 <section id="ti-photo-carousel-2">
   <style>
@@ -1758,7 +1759,8 @@ if ('serviceWorker' in navigator) {
     }
     /* Clickable Thumbnails Strip */
       /* Clickable Thumbnails Strip — Single Horizontal Row */
-    #ti-photo-carousel .ti-thumbs {
+       /* Clickable Thumbnails Strip — Single Horizontal Row */
+    #ti-photo-carousel-2 .ti-thumbs {
       display: flex !important;
       flex-wrap: nowrap !important;
       justify-content: flex-start !important;
@@ -1772,18 +1774,18 @@ if ('serviceWorker' in navigator) {
       width: 100% !important;
     }
     /* Subtle dark scrollbar for desktop browsers */
-    #ti-photo-carousel .ti-thumbs::-webkit-scrollbar {
+    #ti-photo-carousel-2 .ti-thumbs::-webkit-scrollbar {
       height: 6px !important;
     }
-    #ti-photo-carousel .ti-thumbs::-webkit-scrollbar-track {
+    #ti-photo-carousel-2 .ti-thumbs::-webkit-scrollbar-track {
       background: #111111 !important;
       border-radius: 3px !important;
     }
-    #ti-photo-carousel .ti-thumbs::-webkit-scrollbar-thumb {
+    #ti-photo-carousel-2 .ti-thumbs::-webkit-scrollbar-thumb {
       background: #3a4654 !important;
       border-radius: 3px !important;
     }
-    #ti-photo-carousel .ti-thumb-btn {
+    #ti-photo-carousel-2 .ti-thumb-btn {
       flex: 0 0 auto !important;
       padding: 0 !important;
       margin: 0 !important;
@@ -1795,6 +1797,7 @@ if ('serviceWorker' in navigator) {
       opacity: 0.6 !important;
       transition: opacity 0.2s ease, border-color 0.2s ease, transform 0.2s ease !important;
     }
+
     #ti-photo-carousel-2 .ti-thumb-btn:hover {
       opacity: 0.9 !important;
     }
