@@ -2067,5 +2067,60 @@ var t=document.createElement("script");t.type="text/javascript",t.addEventListen
     });
   });
 </script>
-  
+
+<!-- fix broken welcome carousel post cloudflare move -->
+  <script>
+  (function () {
+    var slideImages = [
+      "./images/blob-ef9edf6.png",
+      "./images/blob-3ae77f8.png",
+      "./images/blob-14287cd.png",
+      "./images/blob-631a3ca.png"
+    ];
+
+    function fixBs13Carousel() {
+      var container = document.getElementById("bs-13");
+      if (!container) return;
+
+      // 1. Replace any broken <source> tags or remove them so <img> src wins
+      var sources = container.querySelectorAll("source");
+      sources.forEach(function (srcEl) {
+        srcEl.remove();
+      });
+
+      // 2. Fix main slide images
+      var slides = container.querySelectorAll(".carousel-slide img");
+      slides.forEach(function (img, idx) {
+        var targetSrc = slideImages[idx % slideImages.length];
+        if (img.getAttribute("src") !== targetSrc) {
+          img.setAttribute("src", targetSrc);
+        }
+        img.style.opacity = "1";
+        img.style.visibility = "visible";
+        img.style.display = "block";
+      });
+
+      // 3. Fix thumbnail images
+      var thumbs = container.querySelectorAll('[data-aid="THUMBNAIL_NAV_LIST"] img');
+      thumbs.forEach(function (img, idx) {
+        var targetSrc = slideImages[idx % slideImages.length];
+        if (img.getAttribute("src") !== targetSrc) {
+          img.setAttribute("src", targetSrc);
+        }
+      });
+    }
+
+    // Run immediately, on DOM load, and watch for GoDaddy JS overwrites
+    fixBs13Carousel();
+    document.addEventListener("DOMContentLoaded", fixBs13Carousel);
+    window.addEventListener("load", fixBs13Carousel);
+
+    var target = document.getElementById("bs-13") || document.body;
+    if (target && window.MutationObserver) {
+      var observer = new MutationObserver(fixBs13Carousel);
+      observer.observe(target, { childList: true, subtree: true, attributes: true, attributeFilter: ["src", "srcset"] });
+    }
+  })();
+</script>
+
 </body></html>
