@@ -1120,6 +1120,51 @@ if ('serviceWorker' in navigator) {
   })();
 </script>
 
+<script>
+  (function () {
+    function clearWhiteLayers() {
+      // 1. Strip any inline white backgrounds inside the Header (except dropdowns if needed)
+      var header = document.querySelector('[data-ux="Header"]') || document.querySelector("header");
+      if (header) {
+        header.style.setProperty("background-color", "#040430", "important");
+        header.querySelectorAll("*").forEach(function (el) {
+          if (!el.closest('ul[data-ux="Dropdown"]') && !el.closest('[data-ux="NavigationDrawer"]')) {
+            el.style.setProperty("background", "transparent", "important");
+            el.style.setProperty("background-color", "transparent", "important");
+          }
+        });
+      }
+
+      // 2. Strip any white overlay divs or labels covering the Contact & Subscribe fields
+      document.querySelectorAll('section[data-ux="Section"] div, section[data-ux="Section"] label, section[data-ux="Section"] span').forEach(function (el) {
+        var bg = window.getComputedStyle(el).backgroundColor;
+        if (bg === "rgb(255, 255, 255)" || bg === "#ffffff") {
+          el.style.setProperty("background", "transparent", "important");
+          el.style.setProperty("background-color", "transparent", "important");
+        }
+        if (el.tagName === "LABEL") {
+          el.style.setProperty("position", "static", "important");
+          el.style.setProperty("transform", "none", "important");
+          el.style.setProperty("display", "block", "important");
+          el.style.setProperty("margin-bottom", "6px", "important");
+          el.style.setProperty("pointer-events", "none", "important");
+        }
+      });
+
+      // 3. Keep actual input boxes & textareas crisp white and clickable
+      document.querySelectorAll('input[type="text"], input[type="email"], textarea').forEach(function (input) {
+        input.style.setProperty("background-color", "#ffffff", "important");
+        input.style.setProperty("position", "relative", "important");
+        input.style.setProperty("z-index", "10", "important");
+        input.style.setProperty("pointer-events", "auto", "important");
+      });
+    }
+
+    clearWhiteLayers();
+    document.addEventListener("DOMContentLoaded", clearWhiteLayers);
+    window.addEventListener("load", clearWhiteLayers);
+  })();
+</script>
  
 
 </body>
