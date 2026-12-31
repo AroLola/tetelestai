@@ -717,78 +717,81 @@ if ('serviceWorker' in navigator) {
 
   
 <!--begin carousel -->
-<!-- Fix & Automate #bs-14 Photo/Logo Strip on Food Page -->
-<style>
-  @keyframes tiFoodMarquee {
-    0% { transform: translateX(0); }
-    100% { transform: translateX(-50%); }
-  }
-  #bs14-marquee-wrap {
-    width: 100%;
-    overflow: hidden;
-    padding: 20px 0;
-    box-sizing: border-box;
-  }
-  #bs14-marquee-track {
-    display: flex;
-    width: max-content;
-    gap: 24px;
-    align-items: center;
-    animation: tiFoodMarquee 22s linear infinite;
-  }
-  #bs14-marquee-wrap:hover #bs14-marquee-track {
-    animation-play-state: paused;
-  }
-  #bs14-marquee-track img {
-    height: 120px;
-    width: auto;
-    max-width: 240px;
-    object-fit: contain;
-    border-radius: 6px;
-    display: block;
-  }
-  @media (max-width: 767px) {
-    #bs14-marquee-track img {
-      height: 90px;
-    }
-  }
-</style>
+  <div id="654c5f95-adb7-48a6-8007-b75027802e0d" class="widget widget-logos widget-logos-logos-2"><div data-ux="Widget" role="region" id="654c5f95-adb7-48a6-8007-b75027802e0d" class="x-el x-el-div x-el c1-1 c1-2 c1-9j c1-b c1-c c1-d c1-e c1-f c1-g c1-1 c1-2 c1-b c1-c c1-d c1-e c1-f c1-g"><div> 
+    
+<!-- SECURE CONTINUOUS SCROLL CAROUSEL SECTION -->
+<section data-ux="Section" class="x-el x-el-section c1-1 c1-2 c1-9j c1-i c1-j c1-k c1-l c1-m c1-b c1-c c1-u c1-v c1-d c1-e c1-f c1-g" style="padding: 25px 0 !important; overflow: hidden !important; background: transparent !important;">
+  <div data-ux="Container" class="x-el x-el-div c1-1 c1-2 c1-18 c1-19 c1-1a c1-1b c1-1c c1-b c1-c c1-1g c1-d c1-1h c1-e c1-1i c1-f c1-1j c1-g">
+    
+       <!-- PURE CSS SLIDER ENGINE (HEIGHT SPACING ADJUSTMENT) -->
+    <style>
+      .tetelestai-marquee-window {
+        width: 100% !important;
+        overflow: hidden !important;
+        position: relative !important;
+        padding: 15px 0 !important;
+      }
+      .tetelestai-marquee-track {
+        display: flex !important;
+        width: calc((141px + 20px) * 16) !important; 
+        animation: tetelestaiMarqueeScroll 30s linear infinite !important;
+      }
+      .tetelestai-marquee-slide {
+        width: 141px !important;
+        margin: 0 10px !important;
+        flex-shrink: 0 !important;
+        display: block !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+      }
+      .tetelestai-marquee-slide img {
+        width: 141px !important;
+        height: 135px !important; /* Increased from 100px to 135px to expand vertical space */
+        object-fit: contain !important; /* Changed from cover to contain to prevent any image cropping */
+        background-color: transparent !important;
+        border-radius: 6px !important;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.04) !important;
+        display: block !important;
+      }
+      @keyframes tetelestaiMarqueeScroll {
+        0% { transform: translateX(0); }
+        100% { transform: translateX(calc((-141px - 20px) * 8)); }
+      }
+      .tetelestai-marquee-window:hover .tetelestai-marquee-track {
+        animation-play-state: paused !important;
+      }
+    </style>
 
-<script>
-  (function () {
-    var foodLogos = [
-      "./images/blob-0fe94c4.png",
-      "./images/A_BW4.jpg",
-      "./images/supp28.jpg",
-      "./images/FOOD_4-b5f8055.jpg",
-      "./images/supp287.jpg",
-      "./images/supp289.jpg",
-      "./images/blob-64ae883.png"
-    ];
 
-    function buildFoodTicker() {
-      var target = document.getElementById("bs-14");
-      if (!target || document.getElementById("bs14-marquee-wrap")) return;
+    <!-- THE SLIDER COMPONENT -->
+    <div class="tetelestai-marquee-window">
+      <div class="tetelestai-marquee-track">
+        
+        <!-- TRACK SET 1: COMPLETE IMAGE LIST -->
+        <div class="tetelestai-marquee-slide"><img src="./images/blob-0fe94c4.png" alt="Slide 1"></div>
+        <div class="tetelestai-marquee-slide"><img src="./images/a_bw4.jpg" alt="Slide 2"></div>
+        <div class="tetelestai-marquee-slide"><img src="./images/supp28.jpg" alt="Slide 3"></div>
+        <div class="tetelestai-marquee-slide"><img src="./images/food_4-b5f8055.jpg" alt="Slide 4"></div>
+        <div class="tetelestai-marquee-slide"><img src="./images/supp287.jpg" alt="Slide 5"></div>
+        <div class="tetelestai-marquee-slide"><img src="./images/supp289.jpg" alt="Slide 6"></div>
+        <div class="tetelestai-marquee-slide"><img src="./images/blob-64ae883.png" alt="Slide 7"></div>
+        
 
-      // Duplicate the list once so the horizontal scroll loops seamlessly
-      var loopItems = foodLogos.concat(foodLogos);
+        <!-- TRACK SET 2: SEAMLESS MIRROR TWINS -->
+        <div class="tetelestai-marquee-slide"><img src="./images/blob-0fe94c4.png" alt="Slide 1 Copy"></div>
+        <div class="tetelestai-marquee-slide"><img src="./images/a_bw4.jpg" alt="Slide 2 Copy"></div>
+        <div class="tetelestai-marquee-slide"><img src="./images/supp28.jpg" alt="Slide 3 Copy"></div>
+        <div class="tetelestai-marquee-slide"><img src="./images/food_4-b5f8055.jpg" alt="Slide 4 Copy"></div>
+        <div class="tetelestai-marquee-slide"><img src="./images/supp287.jpg" alt="Slide 5 Copy"></div>
+        <div class="tetelestai-marquee-slide"><img src="./images/supp289.jpg" alt="Slide 6 Copy"></div>
+         <div class="tetelestai-marquee-slide"><img src="./images/blob-64ae883.png" alt="Slide 7"></div>
+        
 
-      target.innerHTML =
-        '<div id="bs14-marquee-wrap">' +
-          '<div id="bs14-marquee-track">' +
-            loopItems.map(function (src, i) {
-              return '<img src="' + src + '" alt="Food initiative photo ' + ((i % foodLogos.length) + 1) + '">';
-            }).join("") +
-          '</div>' +
-        '</div>';
-    }
+      </div>
+    </div>
 
-    buildFoodTicker();
-    document.addEventListener("DOMContentLoaded", buildFoodTicker);
-    window.addEventListener("load", buildFoodTicker);
-    setInterval(buildFoodTicker, 500);
-  })();
-</script>
+  </div>
+</section>
 
 
   <!-- begin divider below carousel--> 
