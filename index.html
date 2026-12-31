@@ -1996,89 +1996,10 @@ var t=document.createElement("script");t.type="text/javascript",t.addEventListen
   });
 </script>
 
-<!-- fix broken welcome carousel post cloudflare move -->
-  <script>
-  (function () {
-    var slideImages = [
-      "./images/blob-ef9edf6.png",
-      "./images/blob-3ae77f8.png",
-      "./images/blob-14287cd.png",
-      "./images/blob-631a3ca.png"
-    ];
+<!-- fix broken welcome carousel and automate it; also fix snapshot overview images-->
 
-    function fixBs13Carousel() {
-      var container = document.getElementById("bs-13");
-      if (!container) return;
-
-      // 1. Replace any broken <source> tags or remove them so <img> src wins
-      var sources = container.querySelectorAll("source");
-      sources.forEach(function (srcEl) {
-        srcEl.remove();
-      });
-
-      // 2. Fix main slide images
-      var slides = container.querySelectorAll(".carousel-slide img");
-      slides.forEach(function (img, idx) {
-        var targetSrc = slideImages[idx % slideImages.length];
-        if (img.getAttribute("src") !== targetSrc) {
-          img.setAttribute("src", targetSrc);
-        }
-        img.style.opacity = "1";
-        img.style.visibility = "visible";
-        img.style.display = "block";
-      });
-
-      // 3. Fix thumbnail images
-      var thumbs = container.querySelectorAll('[data-aid="THUMBNAIL_NAV_LIST"] img');
-      thumbs.forEach(function (img, idx) {
-        var targetSrc = slideImages[idx % slideImages.length];
-        if (img.getAttribute("src") !== targetSrc) {
-          img.setAttribute("src", targetSrc);
-        }
-      });
-    }
-
-    // Run immediately, on DOM load, and watch for GoDaddy JS overwrites
-    fixBs13Carousel();
-    document.addEventListener("DOMContentLoaded", fixBs13Carousel);
-    window.addEventListener("load", fixBs13Carousel);
-
-    var target = document.getElementById("bs-13") || document.body;
-    if (target && window.MutationObserver) {
-      var observer = new MutationObserver(fixBs13Carousel);
-      observer.observe(target, { childList: true, subtree: true, attributes: true, attributeFilter: ["src", "srcset"] });
-    }
-  })();
-</script>
-
-  <!-- to load 4 images in snapshot section -->
-  <script>
-  document.addEventListener("DOMContentLoaded", function () {
-    var placeholders = document.querySelectorAll('img[src*="transparent_placeholder.png"], img[src^="data:image/gif"]');
-    placeholders.forEach(function (img) {
-      var realSrc = img.getAttribute("data-srclazy") || img.getAttribute("data-src");
-
-      if (!realSrc && img.getAttribute("srcset")) {
-        realSrc = img.getAttribute("srcset").split(",")[0].trim().split(" ")[0];
-      }
-
-      if (!realSrc && img.nextElementSibling && img.nextElementSibling.tagName === "NOSCRIPT") {
-        var match = img.nextElementSibling.textContent.match(/src=["']([^"']+)["']/);
-        if (match) realSrc = match[1];
-      }
-
-      if (realSrc) {
-        img.setAttribute("src", realSrc);
-        img.removeAttribute("srcset");
-        img.style.opacity = "1";
-        img.style.visibility = "visible";
-      }
-    });
-  });
-</script>
-
-<!-- automatically swaps data-srclazy into src -->  
-  <script>
+  <!-- 1. Restore lazy-loaded images (Snapshot overview & other sections) -->
+<script>
   (function () {
     function revealLazyImages() {
       document.querySelectorAll("img[data-srclazy]").forEach(function (img) {
@@ -2099,12 +2020,9 @@ var t=document.createElement("script");t.type="text/javascript",t.addEventListen
   })();
 </script>
 
-<!--automate wlcome carousel -->
-  <script>
-  window.addEventListener("load", function () {
-    var gallery = document.getElementById("bs-13");
-    if (!gallery) return;
-
+<!-- 2. Automate & enable manual controls for the 4-image carousel -->
+<script>
+  (function () {
     var images = [
       "./images/blob-ef9edf6.png",
       "./images/blob-3ae77f8.png",
@@ -2115,69 +2033,82 @@ var t=document.createElement("script");t.type="text/javascript",t.addEventListen
     var current = 0;
     var timer = null;
 
-    function renderGallery() {
-      if (gallery.querySelector("#bs13-live-player")) return;
+    function initCarouselByImage() {
+      if (document.getElementById("bs13-live-player")) return;
 
-      gallery.innerHTML =
-        '<div id="bs13-live-player" style="width:100%;max-width:1100px;margin:0 auto;padding:15px;box-sizing:border-box;">' +
+      var starterImg =
+        document.querySelector('img[src*="blob-ef9edf6.png"]') ||
+        document.querySelector('img[src*="blob-14287cd.png"]') ||
+        document.querySelector('img[alt*="blob-ef9edf6.png"]');
+
+      if (!starterImg) return;
+
+      var container =
+        starterImg.closest('[data-ux="Carousel"]') ||
+        starterImg.closest(".widget-gallery") ||
+        starterImg.closest("section") ||
+        starterImg.parentElement;
+
+      if (!container) return;
+
+      container.innerHTML =
+        '<div id="bs13-live-player" style="position:relative;z-index:50;width:100%;max-width:1100px;margin:0 auto;padding:15px;box-sizing:border-box;">' +
           '<div style="position:relative;width:100%;display:flex;align-items:center;justify-content:center;">' +
-            '<img id="bs13-active-img" src="' + images[0] + '" alt="Tetelestai slide" style="width:100%;max-height:650px;height:auto;object-fit:contain;display:block;border-radius:6px;">' +
-            '<button type="button" id="bs13-prev" aria-label="Previous slide" style="position:absolute;top:50%;left:10px;transform:translateY(-50%);background:rgba(0,0,0,0.6);color:#fff;border:none;width:40px;height:40px;border-radius:50%;font-size:20px;cursor:pointer;z-index:20;">&#10094;</button>' +
-            '<button type="button" id="bs13-next" aria-label="Next slide" style="position:absolute;top:50%;right:10px;transform:translateY(-50%);background:rgba(0,0,0,0.6);color:#fff;border:none;width:40px;height:40px;border-radius:50%;font-size:20px;cursor:pointer;z-index:20;">&#10095;</button>' +
+            '<img id="bs13-active-img" src="' + images[current] + '" alt="Tetelestai slide" style="width:100%;max-height:650px;height:auto;object-fit:contain;display:block;border-radius:6px;">' +
+            '<button type="button" id="bs13-prev" aria-label="Previous slide" style="position:absolute;top:50%;left:10px;transform:translateY(-50%);background:rgba(0,0,0,0.65);color:#fff;border:none;width:42px;height:42px;border-radius:50%;font-size:20px;cursor:pointer;z-index:9999;pointer-events:auto;">&#10094;</button>' +
+            '<button type="button" id="bs13-next" aria-label="Next slide" style="position:absolute;top:50%;right:10px;transform:translateY(-50%);background:rgba(0,0,0,0.65);color:#fff;border:none;width:42px;height:42px;border-radius:50%;font-size:20px;cursor:pointer;z-index:9999;pointer-events:auto;">&#10095;</button>' +
           '</div>' +
-          '<div id="bs13-thumb-row" style="display:flex;justify-content:center;gap:10px;margin-top:12px;flex-wrap:wrap;">' +
+          '<div id="bs13-thumb-row" style="position:relative;z-index:9999;display:flex;justify-content:center;gap:10px;margin-top:12px;flex-wrap:wrap;">' +
             images.map(function (src, i) {
-              return '<img data-idx="' + i + '" src="' + src + '" alt="Thumbnail ' + (i + 1) + '" style="width:65px;height:65px;object-fit:contain;background:#f4f4f4;border-radius:4px;cursor:pointer;border:2px solid ' + (i === 0 ? '#222' : 'transparent') + ';opacity:' + (i === 0 ? '1' : '0.6') + ';">';
+              return '<img data-idx="' + i + '" src="' + src + '" alt="Thumbnail ' + (i + 1) + '" style="width:65px;height:65px;object-fit:contain;background:#f4f4f4;border-radius:4px;cursor:pointer;pointer-events:auto;border:2px solid ' + (i === current ? '#222' : 'transparent') + ';opacity:' + (i === current ? '1' : '0.6') + ';">';
             }).join("") +
           '</div>' +
         '</div>';
 
-      var mainImg = gallery.querySelector("#bs13-active-img");
-      var thumbs = gallery.querySelectorAll("#bs13-thumb-row img");
+      var mainImg = document.getElementById("bs13-active-img");
+      var thumbs = document.querySelectorAll("#bs13-thumb-row img");
 
       function goTo(index) {
         current = (index + images.length) % images.length;
-        mainImg.src = images[current];
+        if (mainImg) mainImg.src = images[current];
         thumbs.forEach(function (thumb, i) {
           thumb.style.borderColor = i === current ? "#222" : "transparent";
           thumb.style.opacity = i === current ? "1" : "0.6";
         });
       }
 
-      function resetTimer() {
+      function startAuto() {
         if (timer) clearInterval(timer);
         timer = setInterval(function () {
           goTo(current + 1);
         }, 4000);
       }
 
-      gallery.querySelector("#bs13-prev").addEventListener("click", function () {
+      document.getElementById("bs13-prev").onclick = function () {
         goTo(current - 1);
-        resetTimer();
-      });
+        startAuto();
+      };
 
-      gallery.querySelector("#bs13-next").addEventListener("click", function () {
+      document.getElementById("bs13-next").onclick = function () {
         goTo(current + 1);
-        resetTimer();
-      });
+        startAuto();
+      };
 
       thumbs.forEach(function (thumb) {
-        thumb.addEventListener("click", function () {
+        thumb.onclick = function () {
           goTo(parseInt(thumb.getAttribute("data-idx"), 10));
-          resetTimer();
-        });
+          startAuto();
+        };
       });
 
-      resetTimer();
+      startAuto();
     }
 
-    renderGallery();
-
-    // Re-apply if GoDaddy's bundled script tries to overwrite #bs-13
-    if (window.MutationObserver) {
-      new MutationObserver(renderGallery).observe(gallery, { childList: true });
-    }
-  });
+    initCarouselByImage();
+    setInterval(initCarouselByImage, 500);
+  })();
 </script>
 
+
+  
 </body></html>
