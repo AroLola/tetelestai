@@ -805,16 +805,10 @@ if ('serviceWorker' in navigator) {
     }
     #ti-impact-gallery-1 .ti-copy h4 {
       color: #ffffff !important;
-      font-family: 'Cinzel', Georgia, serif !important;
-      font-size: 26px !important;
-      font-weight: 400 !important;
-      text-transform: uppercase !important;
-      letter-spacing: 0.04em !important;
       margin: 0 0 16px 0 !important;
     }
     #ti-impact-gallery-1 .ti-copy p {
       color: #e2e8f0 !important;
-      font-size: 16px !important;
       line-height: 1.65 !important;
       margin: 0 0 20px 0 !important;
     }
@@ -823,6 +817,7 @@ if ('serviceWorker' in navigator) {
       align-items: center !important;
       gap: 8px !important;
       color: #97B2B7 !important;
+      font-family: 'Lato', arial, sans-serif !important;
       font-size: 14px !important;
       font-weight: 600 !important;
       letter-spacing: 0.06em !important;
@@ -871,9 +866,11 @@ if ('serviceWorker' in navigator) {
 
   <div class="ti-wrap">
     <div class="ti-copy">
-      <h4>Our Impact</h4>
-      <p>At Tetelestai International, we believe in the power of community: Through collaborative food delivery efforts, transformative change is realizable for those who lack access to vital resources. We are committed to positively impacting the lives of underserved, under-resourced citizens.</p>
-      <a href="https://tetelestai.services/contact-us-1" class="ti-cta">
+      <h4 role="heading" aria-level="4" data-ux="ContentHeading" data-typography="HeadingBeta" data-font-scaled="true" class="x-el x-el-h4 c1-1k c1-1l c1-1m c1-1n c1-93 c1-4i c1-4j c1-1p c1-x c1-b c1-c c1-1u c1-2r c1-d c1-e c1-f c1-g">Our Impact</h4>
+      <div data-ux="ContentText" data-typography="BodyAlpha" data-font-scaled="true" class="x-el c1-1 c1-2 c1-1m c1-1n c1-1o c1-1p c1-x c1-1q c1-b c1-ci c1-1u c1-cj c1-ck c1-cl c1-cm c1-cn c1-co c1-cp c1-cq x-rt">
+        <p><span>At Tetelestai International, we believe in the power of community: Through collaborative food delivery efforts, transformative change is realizable for those who lack access to vital resources. We are committed to positively impacting the lives of underserved, under-resourced citizens.</span></p>
+      </div>
+      <a href="https://tetelestai.services" class="ti-cta">
         <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path fill-rule="evenodd" d="M7.861 4.125c-.335-.293-.84-.039-.84.424L7 19.362c0 .446.481.697.811.424l8.693-7.203a.56.56 0 0 0 .011-.836L7.861 4.125z"></path></svg>
         <span>Learn More</span>
       </a>
