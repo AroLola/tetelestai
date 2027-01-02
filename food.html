@@ -655,16 +655,24 @@ if ('serviceWorker' in navigator) {
       line-height: 1.3 !important;
     }
 
-        div[data-ux="NavigationDrawer"].tetelestai-open-drawer ul ul,
+           div[data-ux="NavigationDrawer"].tetelestai-open-drawer ul[data-ux="NavListNested"],
+    div[data-ux="NavigationDrawer"].tetelestai-open-drawer ul ul,
     div[data-ux="NavigationDrawer"].tetelestai-open-drawer [role="menu"] {
-      margin-top: 2px !important;
-      margin-bottom: 4px !important;
-      margin-left: 18px !important;
-      padding-top: 0 !important;
-      padding-bottom: 0 !important;
-      padding-left: 12px !important;
+      display: block !important;
+      margin: 2px 0 4px 16px !important;
+      padding: 0 0 0 12px !important;
       border-left: 2px solid rgba(255, 255, 255, 0.2) !important;
+      width: auto !important;
     }
+
+    div[data-ux="NavigationDrawer"].tetelestai-open-drawer ul[data-ux="NavListNested"] a,
+    div[data-ux="NavigationDrawer"].tetelestai-open-drawer [role="menu"] a,
+    div[data-ux="NavigationDrawer"].tetelestai-open-drawer [data-ux="NavigationDrawerSubLink"] {
+      padding-left: 8px !important;
+      font-size: 16px !important;
+      color: #d1d1d6 !important;
+    }
+
   }
 </style>
 
