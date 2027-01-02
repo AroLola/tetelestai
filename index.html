@@ -716,6 +716,31 @@ if ('serviceWorker' in navigator) {
   }
 </style>
 
+  <style>
+  @media (max-width: 767px) {
+    /* Eliminate huge empty space above mobile menu options */
+    div[data-ux="NavigationDrawer"].tetelestai-open-drawer {
+      padding-top: 56px !important;
+    }
+
+    /* Hide GoDaddy's empty top spacer containers & cloned logo inside the drawer */
+    div[data-ux="NavigationDrawer"] > div > div:not(:has(ul)),
+    div[data-ux="NavigationDrawer"] [data-aid="HEADER_LOGO_RENDERED"],
+    div[data-ux="NavigationDrawer"] [data-ux="Block"]:empty {
+      display: none !important;
+      height: 0 !important;
+      min-height: 0 !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+
+    div[data-ux="NavigationDrawer"] ul[data-ux="NavigationDrawerList"] {
+      margin-top: 0 !important;
+      padding-top: 0 !important;
+    }
+  }
+</style>
+
 
 </head>
 <body class="x  x-fonts-cinzel x-fonts-lato x-fonts-raleway"><div id="layout-7-e-12805-e-e-110-4849-acdf-189-fcbc-8-cd-0-f" class="layout layout-layout layout-layout-layout-27 locale-en-IN lang-en"><div data-ux="Page" id="page-146341" class="x-el x-el-div x-el c1-1 c1-2 c1-3 c1-4 c1-5 c1-6 c1-7 c1-8 c1-9 c1-a c1-b c1-c c1-d c1-e c1-f c1-g c1-1 c1-2 c1-b c1-c c1-d c1-e c1-f c1-g"><div data-ux="Block" class="x-el x-el-div page-inner c1-1 c1-2 c1-b c1-c c1-d c1-e c1-f c1-g"><div id="ea55f112-b53c-458f-9f07-fecca956ed54" class="widget widget-header widget-header-header-9"><div data-ux="Header" role="main" data-aid="HEADER_WIDGET" id="n-146342" class="x-el x-el-div x-el x-el c1-1 c1-2 c1-b c1-c c1-d c1-e c1-f c1-g c1-1 c1-2 c1-h c1-b c1-c c1-d c1-e c1-f c1-g c1-1 c1-2 c1-b c1-c c1-d c1-e c1-f c1-g"><div> <div id="freemium-ad-146344"></div>
@@ -2288,10 +2313,23 @@ var t=document.createElement("script");t.type="text/javascript",t.addEventListen
         e.stopImmediatePropagation();
       }
       var drawer = getDrawer();
-      if (drawer) {
-        drawer.style.removeProperty("display");
-        drawer.classList.add("tetelestai-open-drawer");
-        document.body.style.overflow = "hidden";
+      if (!drawer) return;
+
+      drawer.style.removeProperty("display");
+      drawer.classList.add("tetelestai-open-drawer");
+      drawer.style.setProperty("padding-top", "56px", "important");
+      document.body.style.overflow = "hidden";
+
+      // Collapse any empty top spacer divs pushing the menu options down
+      var ul = drawer.querySelector("ul");
+      if (ul && ul.parentElement) {
+        ul.parentElement.style.setProperty("padding-top", "0", "important");
+        ul.parentElement.style.setProperty("margin-top", "0", "important");
+        Array.from(ul.parentElement.children).forEach(function (child) {
+          if (child !== ul && !child.contains(ul)) {
+            child.style.setProperty("display", "none", "important");
+          }
+        });
       }
     }
 
@@ -2309,6 +2347,12 @@ var t=document.createElement("script");t.type="text/javascript",t.addEventListen
     }
 
     function wireMobileMenu() {
+      document.documentElement.style.setProperty("opacity", "1", "important");
+      if (document.body) {
+        document.body.style.setProperty("opacity", "1", "important");
+        document.body.style.setProperty("overflow", "", "important");
+      }
+
       var hamburger = document.querySelector('a[data-aid="HAMBURGER_MENU_LINK"]') || document.querySelector('[data-ux="IconHamburger"]');
       var drawer = getDrawer();
       if (!hamburger || !drawer) return;
@@ -2324,26 +2368,25 @@ var t=document.createElement("script");t.type="text/javascript",t.addEventListen
         closeIcon.addEventListener("click", closeDrawer, true);
       }
 
-      // Close drawer cleanly whenever a mobile nav link is tapped
+      // Bypass GoDaddy's broken SPA router and navigate cleanly on mobile link taps
       drawer.querySelectorAll("a[href]").forEach(function (link) {
-        if (!link.dataset.tiLinkWired && link.getAttribute("href") !== "#") {
+        var href = link.getAttribute("href");
+        if (!link.dataset.tiLinkWired && href && href !== "#" && !href.startsWith("javascript:")) {
           link.dataset.tiLinkWired = "true";
-          link.addEventListener("click", function () {
+          link.addEventListener("click", function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+            e.stopImmediatePropagation();
             drawer.classList.remove("tetelestai-open-drawer");
             document.body.style.overflow = "";
+            window.location.href = link.href;
           }, true);
         }
       });
     }
 
-    // Reset drawer & body visibility whenever returning to index.html via Back button or Home link
     window.addEventListener("pageshow", function () {
-      document.body.style.opacity = "1";
-      document.body.style.overflow = "";
-      var drawer = getDrawer();
-      if (drawer) {
-        drawer.classList.remove("tetelestai-open-drawer");
-      }
+      closeDrawer();
       wireMobileMenu();
     });
 
