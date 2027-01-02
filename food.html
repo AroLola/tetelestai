@@ -616,13 +616,13 @@ if ('serviceWorker' in navigator) {
     }
 
     /* 3. Eliminate top spacer & tighten vertical spacing between mobile menu items */
-    div[data-ux="NavigationDrawer"].tetelestai-open-drawer {
+    div[role="navigation"][data-ux="NavigationDrawer"].tetelestai-open-drawer {
       padding-top: 56px !important;
     }
 
-    div[data-ux="NavigationDrawer"] > div > div:not(:has(ul)),
-    div[data-ux="NavigationDrawer"] [data-aid="HEADER_LOGO_RENDERED"],
-    div[data-ux="NavigationDrawer"] [data-ux="Block"]:empty {
+    div[role="navigation"][data-ux="NavigationDrawer"] > div > div:not(:has(ul)),
+    div[role="navigation"][data-ux="NavigationDrawer"] [data-aid="HEADER_LOGO_RENDERED"],
+    div[role="navigation"][data-ux="NavigationDrawer"] [data-ux="Block"]:empty {
       display: none !important;
       height: 0 !important;
       min-height: 0 !important;
@@ -630,45 +630,40 @@ if ('serviceWorker' in navigator) {
       padding: 0 !important;
     }
 
-    div[data-ux="NavigationDrawer"].tetelestai-open-drawer ul[data-ux="NavigationDrawerList"] {
+    div[role="navigation"][data-ux="NavigationDrawer"] li[data-ux="NavigationDrawerListItem"],
+    div[role="navigation"][data-ux="NavigationDrawer"] li {
       margin: 0 !important;
-      padding: 0 !important;
-    }
-
-    div[data-ux="NavigationDrawer"].tetelestai-open-drawer li[data-ux="NavigationDrawerListItem"],
-    div[data-ux="NavigationDrawer"].tetelestai-open-drawer li {
-      margin: 0 !important;
-      padding: 4px 0 !important;
+      padding: 3px 0 !important;
       min-height: 0 !important;
       height: auto !important;
       border: none !important;
     }
 
-    div[data-ux="NavigationDrawer"].tetelestai-open-drawer a,
-    div[data-ux="NavigationDrawer"].tetelestai-open-drawer [data-ux="NavigationDrawerLink"],
-    div[data-ux="NavigationDrawer"].tetelestai-open-drawer [data-ux="NavigationDrawerLinkActive"] {
-      padding-top: 6px !important;
-      padding-bottom: 6px !important;
+    div[role="navigation"][data-ux="NavigationDrawer"] a,
+    div[role="navigation"][data-ux="NavigationDrawer"] [data-ux="NavigationDrawerLink"],
+    div[role="navigation"][data-ux="NavigationDrawer"] [data-ux="NavigationDrawerLinkActive"] {
+      padding-top: 5px !important;
+      padding-bottom: 5px !important;
       margin: 0 !important;
       min-height: 0 !important;
       height: auto !important;
       line-height: 1.3 !important;
     }
 
-    /* 4. Exact indent before & after the vertical guide line (    |  About Tetelestai) */
-    div[data-ux="NavigationDrawer"].tetelestai-open-drawer ul[data-ux="NavListNested"],
-    div[data-ux="NavigationDrawer"].tetelestai-open-drawer ul ul,
-    div[data-ux="NavigationDrawer"].tetelestai-open-drawer [role="menu"] {
+    /* 4. Higher-specificity indent before & after the vertical guide line (    |  About Tetelestai) */
+    div[role="navigation"][data-ux="NavigationDrawer"] ul[data-ux="NavListNested"],
+    div[role="navigation"][data-ux="NavigationDrawer"] ul ul,
+    div[role="navigation"][data-ux="NavigationDrawer"] ul[role="menu"] {
       display: block !important;
-      margin: 2px 0 4px 24px !important;
-      padding: 0 0 0 16px !important;
+      margin: 2px 0 4px 26px !important;
+      padding: 0 0 0 18px !important;
       border-left: 2px solid rgba(255, 255, 255, 0.25) !important;
       width: auto !important;
     }
 
-    div[data-ux="NavigationDrawer"].tetelestai-open-drawer ul[data-ux="NavListNested"] a,
-    div[data-ux="NavigationDrawer"].tetelestai-open-drawer [role="menu"] a,
-    div[data-ux="NavigationDrawer"].tetelestai-open-drawer [data-ux="NavigationDrawerSubLink"] {
+    div[role="navigation"][data-ux="NavigationDrawer"] ul[data-ux="NavListNested"] a,
+    div[role="navigation"][data-ux="NavigationDrawer"] ul ul a,
+    div[role="navigation"][data-ux="NavigationDrawer"] ul[role="menu"] a {
       padding-left: 4px !important;
       font-size: 16px !important;
       color: #d1d1d6 !important;
