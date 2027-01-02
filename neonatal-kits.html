@@ -552,6 +552,32 @@ div[style*="position: absolute; visibility: hidden;"] {
   }
 </style>
 
+ <style>
+  @media (max-width: 767px) {
+    /* Eliminate huge empty space above mobile menu options */
+    div[data-ux="NavigationDrawer"].tetelestai-open-drawer {
+      padding-top: 56px !important;
+    }
+
+    /* Hide GoDaddy's empty top spacer containers & cloned logo inside the drawer */
+    div[data-ux="NavigationDrawer"] > div > div:not(:has(ul)),
+    div[data-ux="NavigationDrawer"] [data-aid="HEADER_LOGO_RENDERED"],
+    div[data-ux="NavigationDrawer"] [data-ux="Block"]:empty {
+      display: none !important;
+      height: 0 !important;
+      min-height: 0 !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+
+    div[data-ux="NavigationDrawer"] ul[data-ux="NavigationDrawerList"] {
+      margin-top: 0 !important;
+      padding-top: 0 !important;
+    }
+  }
+</style>
+
+
 </head>
 
   <!-- begin nav -->
